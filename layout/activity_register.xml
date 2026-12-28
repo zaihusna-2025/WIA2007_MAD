@@ -1,40 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.projectmad">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
 
-    <uses-permission android:name="android.permission.INTERNET" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-    <application
-        android:allowBackup="true"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.Projectmad">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Register UM Account"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-        <activity
-            android:name=".LoginActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <EditText
+            android:id="@+id/etRegName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Full Name"
+            android:inputType="textPersonName" />
 
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
+        <EditText
+            android:id="@+id/etRegMatric"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Matric / Staff ID"
+            android:inputType="text" />
 
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />
+        <EditText
+            android:id="@+id/etRegFaculty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Faculty / Residential College (e.g., FSKTM / KK12)"
+            android:inputType="text" />
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
+        <EditText
+            android:id="@+id/etRegEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="UM Email (@siswa.um.edu.my)"
+            android:inputType="textEmailAddress" />
 
-        <activity
-            android:name=".MainPageActivity"
-            android:exported="false" />
+        <EditText
+            android:id="@+id/etRegPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:hint="Password (min. 6 chars)"
+            android:inputType="textPassword" />
 
-    </application>
-
-</manifest>
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Register" />
+    </LinearLayout>
+</ScrollView>
