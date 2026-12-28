@@ -1,4 +1,4 @@
-package com.example.projectmad;
+package com.um.projectmad;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -28,7 +28,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Redirect straight to MainPageActivity if already signed in
         if (sessionManager.isLoggedIn()) {
             openMainPage();
             finish();
@@ -41,11 +40,8 @@ public class LoginActivity extends AppCompatActivity {
         btnGoToRegister = findViewById(R.id.btnGoToRegister);
 
         btnLogin.setOnClickListener(v -> handleLogin());
-
-        btnGoToRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
-        });
+        btnGoToRegister.setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
     }
 
     private void handleLogin() {
@@ -59,7 +55,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         if (!sessionManager.isValidUmEmail(email)) {
-            etEmail.setError("Please enter a valid UM email (@siswa.um.edu.my or @um.edu.my)");
+            etEmail.setError("Use @siswa.um.edu.my or @um.edu.my");
             etEmail.requestFocus();
             return;
         }
@@ -75,12 +71,15 @@ public class LoginActivity extends AppCompatActivity {
             openMainPage();
             finish();
         } else {
-            Toast.makeText(this, "Invalid UM email or password. Register if you don't have an account.", Toast.LENGTH_LONG).show();
+            Toast.makeText(
+                    this,
+                    "Invalid UM email or password. Register first if new.",
+                    Toast.LENGTH_LONG
+            ).show();
         }
     }
 
     private void openMainPage() {
-        Intent intent = new Intent(LoginActivity.this, MainPageActivity.class);
-        startActivity(intent);
+        startActivity(new Intent(LoginActivity.this, MainActivity.class));
     }
 }
